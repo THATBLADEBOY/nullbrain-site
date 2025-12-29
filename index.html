@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="NULLBRAIN - Research and Development"
+        />
+        <meta name="theme-color" content="#000000" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="NULLBRAIN" />
+        <meta property="og:description" content="Research and Development" />
+        <meta property="og:site_name" content="NULLBRAIN" />
+
+        <title>NULLBRAIN</title>
+
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: #000;
+                color: white;
+                font-family: "Courier New", Courier, monospace;
+                padding: 2rem 1rem;
+            }
+
+            h1 {
+                font-size: clamp(1.5rem, 5vw, 3rem);
+                font-weight: 900;
+                letter-spacing: 0.2em;
+                color: white;
+                text-transform: uppercase;
+            }
+
+            .tagline {
+                opacity: 60%;
+            }
+
+            main {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                max-width: 100%;
+                position: relative;
+            }
+
+            .brain-container {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #ascii-brain {
+                font-family: "Courier New", Courier, monospace;
+                line-height: 1;
+                white-space: pre;
+                font-size: clamp(4px, 0.5vw, 8px);
+                color: cornflowerblue;
+                background: transparent;
+                overflow: hidden;
+                text-align: left;
+                position: relative;
+                z-index: 1;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ascii-brain {
+                    animation: none;
+                }
+            }
+
+            @media (max-width: 768px) {
+                #ascii-brain {
+                    font-size: clamp(3px, 0.8vw, 6px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <div class="brain-container">
+                <div
+                    id="ascii-brain"
+                    role="img"
+                    aria-label="Animated ASCII art brain"
+                ></div>
+            </div>
+            <h1>NULLBRAIN</h1>
+            <span class="tagline">Research and Development</span>
+        </main>
+
+        <script>
+            fetch("/brain_ascii_frames.txt")
+                .then((r) => r.text())
+                .then((data) => {
+                    const frames = data
+                        .split("===FRAME===")
+                        .filter((f) => f.trim());
+                    const el = document.getElementById("ascii-brain");
+                    let i = 0;
+
+                    const prefersReducedMotion = window.matchMedia(
+                        "(prefers-reduced-motion: reduce)",
+                    ).matches;
+
+                    if (prefersReducedMotion) {
+                        el.textContent = frames[0];
+                    } else {
+                        const animationInterval = setInterval(() => {
+                            el.textContent = frames[i % frames.length];
+                            i++;
+                        }, 50);
+
+                        window.addEventListener("beforeunload", () => {
+                            clearInterval(animationInterval);
+                        });
+                    }
+                })
+                .catch((err) => {
+                    console.error("Error loading animation:", err);
+                    document.getElementById("ascii-brain").textContent =
+                        "NULLBRAIN";
+                });
+        </script>
+    </body>
+</html>
