@@ -45,14 +45,27 @@
 
             h1 {
                 font-size: clamp(1.5rem, 5vw, 3rem);
-                font-weight: 900;
-                letter-spacing: 0.2em;
+                font-weight: 400;
+                letter-spacing: 0.05em;
                 color: white;
-                text-transform: uppercase;
+                text-transform: lowercase;
             }
 
             .tagline {
+                opacity: 40%;
+                font-weight: 200;
+            }
+
+            .link {
+                color: cornflowerblue;
+                text-decoration: underline;
                 opacity: 60%;
+                margin-top: 2.5rem;
+                font-weight: 200;
+            }
+
+            .link:hover {
+                opacity: 100%;
             }
 
             main {
@@ -71,11 +84,12 @@
                 justify-content: center;
             }
 
+
             #ascii-brain {
                 font-family: "Geist Mono", monospace;
                 line-height: 1;
                 white-space: pre;
-                font-size: clamp(4px, 0.5vw, 8px);
+                font-size: clamp(3px, 0.375vw, 6px);
                 color: cornflowerblue;
                 background: transparent;
                 overflow: hidden;
@@ -92,7 +106,7 @@
 
             @media (max-width: 768px) {
                 #ascii-brain {
-                    font-size: clamp(3px, 0.8vw, 6px);
+                    font-size: clamp(2.25px, 0.6vw, 4.5px);
                 }
             }
         </style>
@@ -107,7 +121,8 @@
                 ></div>
             </div>
             <h1>NULLBRAIN</h1>
-            <span class="tagline">Research and Development</span>
+            <span class="tagline">agentic development & research</span>
+            <a class="link" href="https://dotai.nullbrain.com">dotai</a>
         </main>
 
         <script>
